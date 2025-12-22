@@ -88,9 +88,9 @@ contract rebaseToken is ERC20, Ownable, AccessControl {
 
         return principalBalance * growthFactor / PRECISION_FACTOR;
     }
-    /** 
-    * @notice get user balance with out additional interest
-    */
+    /**
+     * @notice get user balance with out additional interest
+     */
 
     function principalBalanceOf(address user) external view returns (uint256) {
         return super.balanceOf(user);
@@ -116,7 +116,5 @@ contract rebaseToken is ERC20, Ownable, AccessControl {
     // We'll provide a public view function to allow anyone to query a user's locked-in interest rate.
     function getUserInterestRate(address user) external view returns (uint256) {
         return sUserInterestRate[user];
-
-        
     }
 }
