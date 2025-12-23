@@ -1,5 +1,5 @@
 //SPDX-License-Identifier:MIT
-pragma solidity 0.8.30;
+pragma solidity 0.8.24;
 
 import {IREBASE} from "./interfaces/IREBASE.sol";
 
@@ -23,7 +23,8 @@ contract vault {
     receive() external payable {}
 
     function deposit() external payable {
-        I_REBASE_TOKEN.mint(msg.sender, msg.value);
+      //  uint interestRate = I_REBASE_TOKEN.getInterestRate();
+        I_REBASE_TOKEN.mint(msg.sender, msg.value /*, interestRate */);
         emit Deposited(msg.sender, msg.value);
     }
 
