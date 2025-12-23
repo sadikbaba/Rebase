@@ -10,7 +10,7 @@ contract rebaseToken is ERC20, Ownable, AccessControl {
     event InterestRateSet(uint256 newInterestRate);
 
     uint256 private constant PRECISION_FACTOR = 1e18; // represent 100%
-    uint256 private sInterestRate = 5e18; // means when 5e18/1e18
+    uint256 private sInterestRate = 5e10; // means when 5e18/1e18
     bytes32 private constant MINT_ADMIN_ROLE = keccak256("MINT_ADMIN_ROLE");
     mapping(address => uint256) private sUserInterestRate; // track user interestRate
     mapping(address => uint256) private sUserLastUpdateTimestamp; // near to say user balance
@@ -23,7 +23,7 @@ contract rebaseToken is ERC20, Ownable, AccessControl {
 
     function setInterestRate(uint256 newInterestRate) external onlyOwner {
         // Interest in this contract will only decrease,this makes early adopters earn the most
-        if (newInterestRate > sInterestRate) {
+        if (newInterestRate >= sInterestRate) {
             revert RebaseToken__InterestRateCanOnlyDecrease(sInterestRate, newInterestRate);
         }
 
