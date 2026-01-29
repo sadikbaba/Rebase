@@ -118,3 +118,5 @@ contract rebaseToken is ERC20, Ownable, AccessControl {
         return sUserInterestRate[user];
     }
 }
+
+// thanks to caira
